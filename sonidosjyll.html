@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actividad: El Sonido de la 'J'</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f3e9;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            text-align: center;
+        }
+        .drag-item {
+            cursor: grab;
+            transition: transform 0.2s;
+            background-color: #f9a8d4;
+            color: #831843;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1.125rem;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 1rem;
+        }
+        .drag-item:active {
+            cursor: grabbing;
+        }
+        .drag-container {
+            border: 2px dashed #9ca3af;
+            border-radius: 8px;
+            min-height: 200px;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            background-color: #f3f4f6;
+        }
+        .drag-container.correct-drop {
+            background-color: #dcfce7;
+            border-color: #15803d;
+        }
+        .drag-container.incorrect-drop {
+            background-color: #fecaca;
+            border-color: #b91c1c;
+        }
+        .message-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 20;
+        }
+        .message-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            max-width: 90%;
+        }
+        .btn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #45a049;
+        }
+        .fill-in-the-blank {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+        .choice-btn {
+            background-color: #63b3ed;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .choice-btn:hover {
+            background-color: #4299e1;
+        }
+        .correct-message {
+            color: #16a34a;
+            font-weight: bold;
+            font-size: 1.25rem;
+            margin-top: 1rem;
+        }
+        .incorrect-message {
+            color: #ef4444;
+            font-weight: bold;
+            font-size: 1.25rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Theoretical Section in English -->
+    <div class="mb-12 text-left">
+        <h1 class="text-4xl font-bold mb-4 text-emerald-600">The Sound of the Spanish 'J'</h1>
+        <p class="text-lg mb-4">The Spanish letter <strong>'J'</strong> has a strong, guttural sound, similar to a strong English <strong>'h'</strong> (like in <em>house</em> or <em>hot</em>). This sound is also used for the letters <strong>'g'</strong> when followed by an <strong>'e'</strong> or an <strong>'i'</strong>.</p>
+        <p class="text-lg mb-4">Examples: <strong>J</strong>irafa (giraffe), <strong>J</strong>uego (game), <strong>ge</strong>nte (people), <strong>gi</strong>gante (giant).</p>
+        <p class="text-lg mb-4">In contrast, the <strong>'Y'</strong> and <strong>'LL'</strong> sounds are usually much softer, like the English <strong>'y'</strong> in <em>yes</em> or <em>yellow</em>. While there are regional variations, this is the most common pronunciation you will encounter.</p>
+        <p class="text-lg">Examples: <strong>Y</strong>oga, <strong>y</strong>ate (yacht), <strong>ll</strong>uvia (rain), <strong>ll</strong>ave (key).</p>
+    </div>
+    
+    <hr class="my-8">
+
+    <!-- Practical Activity Section -->
+    <h2 class="text-3xl font-bold mb-4 text-emerald-600">Clasifica las palabras</h2>
+    <p class="text-lg mb-6">Arrastra cada palabra a la columna que corresponde a su sonido.</p>
+
+    <div id="drag-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Contenedor para el sonido de la 'J' -->
+        <div id="drop-j" class="drag-container" data-sound="j">
+            <h3 class="font-bold text-xl text-purple-800">Sonido de la 'J'</h3>
+        </div>
+        <!-- Contenedor para el sonido de la 'Y' / 'LL' -->
+        <div id="drop-y" class="drag-container" data-sound="y">
+            <h3 class="font-bold text-xl text-purple-800">Sonido de la 'Y' / 'LL'</h3>
+        </div>
+    </div>
+    
+    <!-- Contenedor para las palabras que se pueden arrastrar -->
+    <div id="words-container" class="mt-8 flex flex-wrap justify-center gap-4"></div>
+
+    <hr class="my-8">
+
+    <!-- New Activity: Fill-in-the-Blank with buttons -->
+    <h2 class="text-3xl font-bold mb-4 text-emerald-600">Completa la palabra</h2>
+    <p class="text-lg mb-6">Basado en el significado en inglés, completa la palabra en español con la letra o letras correctas.</p>
+
+    <div id="completion-activity" class="fill-in-the-blank">
+        <p id="english-word" class="text-2xl font-bold text-gray-700"></p>
+        <p class="text-3xl font-bold mb-4">
+            <span id="spanish-word-prefix"></span>
+            <span id="completion-spot" class="border-b-4 border-gray-400 font-bold text-3xl mx-2">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+            <span id="spanish-word-suffix"></span>
+        </p>
+        <div id="choice-buttons" class="flex gap-4"></div>
+        <p id="feedback-message" class="text-lg mt-2 font-semibold"></p>
+    </div>
+</div>
+
+<script>
+    // Define el array de palabras con su sonido correspondiente
+    const soundWords = [
+        { word: 'Jirafa', sound: 'j' },
+        { word: 'Juego', sound: 'j' },
+        { word: 'Caja', sound: 'j' },
+        { word: 'Reloj', sound: 'j' },
+        { word: 'Joya', sound: 'j' },
+        { word: 'Gente', sound: 'j' },
+        { word: 'Gigante', sound: 'j' },
+        { word: 'Lluvia', sound: 'y' },
+        { word: 'Calle', sound: 'y' },
+        { word: 'Pollo', sound: 'y' },
+        { word: 'Yoga', sound: 'y' },
+        { word: 'Llave', sound: 'y' },
+        { word: 'Yate', sound: 'y' }
+    ];
+
+    const wordsContainer = document.getElementById('words-container');
+    const dropJ = document.getElementById('drop-j');
+    const dropY = document.getElementById('drop-y');
+    let draggedItem = null;
+
+    // Data for the new completion activity
+    const completionData = [
+        { english: 'Giraffe', spanish: 'Jirafa', prompt: '_irafa', answer: 'j' },
+        { english: 'Game', spanish: 'Juego', prompt: '_uego', answer: 'j' },
+        { english: 'Box', spanish: 'Caja', prompt: 'Ca_a', answer: 'j' },
+        { english: 'Clock', spanish: 'Reloj', prompt: 'Relo_', answer: 'j' },
+        { english: 'Rain', spanish: 'Lluvia', prompt: '_uvia', answer: 'll' },
+        { english: 'Street', spanish: 'Calle', prompt: 'Ca_e', answer: 'll' },
+        { english: 'Chicken', spanish: 'Pollo', prompt: 'Po_o', answer: 'll' },
+        { english: 'Key', spanish: 'Llave', prompt: '_ave', answer: 'll' },
+        { english: 'Jewel', spanish: 'Joya', prompt: '_oya', answer: 'j' },
+        { english: 'People', spanish: 'Gente', prompt: '_ente', answer: 'ge'},
+        { english: 'Giant', spanish: 'Gigante', prompt: '_igante', answer: 'gi'},
+        { english: 'Yacht', spanish: 'Yate', prompt: '_ate', answer: 'y' }
+    ];
+    let currentCompletionIndex = 0;
+
+    // Elements for the new activity
+    const englishWordElem = document.getElementById('english-word');
+    const spanishWordPrefixElem = document.getElementById('spanish-word-prefix');
+    const completionSpotElem = document.getElementById('completion-spot');
+    const spanishWordSuffixElem = document.getElementById('spanish-word-suffix');
+    const choiceButtonsContainer = document.getElementById('choice-buttons');
+    const feedbackMessageElem = document.getElementById('feedback-message');
+
+    // --- Drag and Drop Activity Logic ---
+    function loadSoundWords() {
+        wordsContainer.innerHTML = '';
+        const shuffledWords = [...soundWords].sort(() => Math.random() - 0.5);
+        shuffledWords.forEach(item => {
+            const wordElement = document.createElement('div');
+            wordElement.className = 'drag-item';
+            wordElement.textContent = item.word;
+            wordElement.draggable = true;
+            wordElement.dataset.sound = item.sound;
+            wordsContainer.appendChild(wordElement);
+        });
+        wordsContainer.addEventListener('dragstart', handleDragStart);
+        dropJ.addEventListener('dragover', allowDrop);
+        dropJ.addEventListener('dragleave', handleDragLeave);
+        dropJ.addEventListener('drop', handleDrop);
+        dropY.addEventListener('dragover', allowDrop);
+        dropY.addEventListener('dragleave', handleDragLeave);
+        dropY.addEventListener('drop', handleDrop);
+    }
+    
+    function handleDragStart(e) {
+        draggedItem = e.target;
+        e.dataTransfer.setData('text/plain', e.target.dataset.sound);
+    }
+    function allowDrop(e) {
+        e.preventDefault();
+        e.target.closest('.drag-container').classList.add('correct-drop');
+    }
+    function handleDragLeave(e) {
+        e.target.closest('.drag-container').classList.remove('correct-drop');
+    }
+    function handleDrop(e) {
+        e.preventDefault();
+        const dropzone = e.target.closest('.drag-container');
+        const draggedSound = draggedItem.dataset.sound;
+        const dropzoneSound = dropzone.dataset.sound;
+        dropzone.classList.remove('correct-drop');
+
+        if (draggedSound === dropzoneSound) {
+            dropzone.appendChild(draggedItem);
+            checkGameCompletion();
+        } else {
+            dropzone.classList.add('incorrect-drop');
+            setTimeout(() => {
+                dropzone.classList.remove('incorrect-drop');
+            }, 500);
+        }
+    }
+    function checkGameCompletion() {
+        const totalWords = soundWords.length;
+        const droppedWords = dropJ.querySelectorAll('.drag-item').length + dropY.querySelectorAll('.drag-item').length;
+        if (droppedWords === totalWords) {
+            feedbackMessageElem.textContent = '¡Genial! Has clasificado todas las palabras correctamente.';
+            feedbackMessageElem.classList.add('correct-message');
+        }
+    }
+
+    // --- Fill-in-the-Blank Activity Logic ---
+    function loadCompletionWord() {
+        if (currentCompletionIndex >= completionData.length) {
+            feedbackMessageElem.textContent = '¡Felicidades! Has completado todas las palabras de esta actividad.';
+            feedbackMessageElem.classList.add('correct-message');
+            currentCompletionIndex = 0; // Reset for next time
+            setTimeout(loadCompletionWord, 3000);
+            return;
+        }
+
+        const currentWord = completionData[currentCompletionIndex];
+        const blankIndex = currentWord.prompt.indexOf('_');
+        
+        englishWordElem.textContent = currentWord.english;
+        spanishWordPrefixElem.textContent = currentWord.prompt.substring(0, blankIndex);
+        spanishWordSuffixElem.textContent = currentWord.prompt.substring(blankIndex + 1);
+        completionSpotElem.textContent = '____';
+        feedbackMessageElem.textContent = '';
+        
+        // Use a fixed set of buttons
+        choiceButtonsContainer.innerHTML = '';
+        const choices = ['j', 'g', 'y', 'll'];
+
+        choices.forEach(choice => {
+            const button = document.createElement('button');
+            button.className = 'choice-btn';
+            button.textContent = choice.toUpperCase();
+            button.dataset.answer = choice;
+            button.addEventListener('click', handleChoiceClick);
+            choiceButtonsContainer.appendChild(button);
+        });
+    }
+
+    function handleChoiceClick(e) {
+        const currentWord = completionData[currentCompletionIndex];
+        const userAnswer = e.target.dataset.answer;
+        
+        // Special case for 'g' button answering for 'ge' and 'gi'
+        const isCorrect = userAnswer === currentWord.answer || (userAnswer === 'g' && (currentWord.answer === 'ge' || currentWord.answer === 'gi'));
+        
+        if (isCorrect) {
+            // Check if the user's answer is a single letter that should be part of a combination
+            if (userAnswer === 'g') {
+                completionSpotElem.textContent = 'G';
+            } else {
+                completionSpotElem.textContent = userAnswer.toUpperCase();
+            }
+            
+            feedbackMessageElem.textContent = '¡Correcto!';
+            feedbackMessageElem.classList.remove('incorrect-message');
+            feedbackMessageElem.classList.add('correct-message');
+            
+            // Disable buttons after correct choice
+            Array.from(choiceButtonsContainer.children).forEach(button => button.disabled = true);
+            
+            // Move to the next word automatically
+            currentCompletionIndex++;
+            setTimeout(loadCompletionWord, 1500); // 1.5 second delay
+        } else {
+            feedbackMessageElem.textContent = 'Incorrecto. Intenta de nuevo.';
+            feedbackMessageElem.classList.remove('correct-message');
+            feedbackMessageElem.classList.add('incorrect-message');
+        }
+    }
+    
+    // Initialize activities on page load
+    window.onload = () => {
+        loadSoundWords();
+        loadCompletionWord();
+    };
+</script>
+
+</body>
+</html>
